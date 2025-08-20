@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Histories</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h2 class="mb-4">Exam Histories</h2>
+
+    <!-- Search form -->
+    <form th:action="@{/histories}" method="get" class="form-inline mb-3">
+        <input type="text" name="keyword" class="form-control mr-2"
+               th:value="${keyword}" placeholder="Search by username"/>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <!-- Table -->
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Exam Title</th>
+            <th>Correct Answers</th>
+            <th>Wrong Answers</th>
+            <th>Complete</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="h : ${historyPage.content}">
+            <td th:text="${h.id}"></td>
+            <td th:text="${h.username}"></td>
+            <td th:text="${h.exam.title}"></td>
+            <td th:text="${h.correctAnswers}"></td>
+            <td th:text="${h.wrongAnswer}"></td>
+            <td>
+                <span class="badge"
+                      th:classappend="${h.complete} ? 'badge-success' : 'badge-secondary'"
+                      th:text="${h.complete} ? 'Yes' : 'No'"></span>
+            </td>
+        </tr>
+        <tr th:if="${historyPage.content.size() == 0}">
+            <td colspan="6" class="text-center">No records found</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav th:if="${totalPages > 1}">
+        <ul class="pagination">
+            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                <a class="page-link"
+                   th:href="@{'/histories?(page=' + ${currentPage - 1} +
+                   '&keyword=' + ${keyword}}">Previous</a>
+            </li>
+
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, (totalPages - 1))}"
+                th:classappend="${i == currentPage} ? 'active'">
+                <a class="page-link"
+                   th:href="@{'/histories?(page=' + ${i} + '&keyword=' + ${keyword}}"
+                   th:text="${i + 1}"></a>
+            </li>
+
+            <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+                <a class="page-link"
+                   th:href="@{'/histories?(page=' + ${currentPage + 1} +
+                   '&keyword=' + ${keyword}}">Next</a>
+            </li>
+        </ul>
+    </nav>
+
+</div>
+</body>
+</html>

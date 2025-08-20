@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách câu hỏi</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4" th:text="'Câu hỏi bài thi: ' + ${exam.title}"></h2>
+
+    <!-- Nút thêm câu hỏi -->
+    <div class="mb-3 text-right">
+        <a th:href="@{'/questions/exam/'+ ${examId} + '/add' }" class="btn btn-success">+ Thêm câu hỏi</a>
+        <a th:href="@{/exams}" class="btn btn-secondary">Quay lại danh sách bài thi</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+        <tr>
+            <th>ID</th>
+            <th>Nội dung</th>
+            <th>Đáp án A</th>
+            <th>Đáp án B</th>
+            <th>Đáp án C</th>
+            <th>Đáp án D</th>
+            <th>Đáp án đúng</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="q : ${questions.content}">
+            <td th:text="${q.id}"></td>
+            <td th:text="${q.content}"></td>
+            <td th:text="${q.answerA}"></td>
+            <td th:text="${q.answerB}"></td>
+            <td th:text="${q.answerC}"></td>
+            <td th:text="${q.answerD}"></td>
+            <td th:text="${q.answerTrue}"></td>
+            <td>
+                <a th:href="@{'/questions/exam/' + ${examId} + '/edit/' +${q.id}}" class="btn btn-sm btn-warning">Sửa</a>
+                <a th:href="@{'/questions/exam/' + ${examId} + '/delete/' + ${q.id}}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Bạn có chắc muốn xóa câu hỏi này?')">Xóa</a>
+
+            </td>
+        </tr>
+        <tr th:if="${questions.totalElements == 0}">
+            <td colspan="8" class="text-center text-muted">Không có câu hỏi nào</td>
+        </tr>
+        </tbody>
+    </table>
+
+<!--     Phân trang -->
+    <div class="pagination">
+        <a th:if="${!questions.first}"
+           th:href="@{'/questions/exam/' + ${examId} + '?page=' + ${questions.number - 1}}">Previous</a>
+
+        <span th:each="i : ${#numbers.sequence(0, questions.totalPages - 1)}">
+        <a th:href="@{'/questions/exam/' + ${examId} + '?page=' + ${i}}"
+           th:text="${i + 1}"
+           th:classappend="${i == questions.number} ? 'font-weight-bold'"></a>
+    </span>
+
+        <a th:if="${!questions.last}"
+           th:href="@{'/questions/exam/' + ${examId} + '?page=' + ${questions.number + 1}}">Next</a>
+    </div>
+
+
+</div>
+</body>
+</html>

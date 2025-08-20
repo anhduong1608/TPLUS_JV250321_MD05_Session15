@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bảng xếp hạng</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="container mt-4">
+
+<h2 class="mb-4">Bảng xếp hạng theo bài thi</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>#</th>
+        <th>Tên bài thi</th>
+        <th>Người có thành tích tốt nhất</th>
+        <th>Số câu đúng</th>
+    </tr>
+    </thead>
+    <tbody>
+    
+    <tr th:each="rank, iterStat : ${ranks}">
+        <td th:text="${iterStat.count}"></td>
+        <td th:text="${rank.examTitle}"></td>
+        <td th:text="${rank.username}"></td>
+        <td th:text="${rank.correctAnswers}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
